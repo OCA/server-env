@@ -85,3 +85,13 @@ class TestPreserveNotEnvManagedData(common.ServerEnvironmentCase):
             self.env["res.partner"]._preserve_not_env_managed_data(["city"])
             self.partner.invalidate_recordset()
             self.assertEqual(self.partner.city, "From Env")
+
+    def test_search_env_field_on_archived_record(self):
+        """Archived records are found when the domain asks for them."""
+        self.partner.write({"city": "Archived City", "active": False})
+        Partner = self.env["res.partner"]
+        domain = [("city", "=", "Archived City")]
+        self.assertFalse(Partner.search(domain))
+        self.assertEqual(
+            Partner.search([("active", "=", False)] + domain), self.partner
+        )
