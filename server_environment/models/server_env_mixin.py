@@ -27,9 +27,10 @@ class _partialmethod(partialmethod):
     Introduced by https://github.com/odoo/odoo/commit/36544651f2049bcf18777091dbf02c9631b33243
     """
 
-    def __init__(self, func, *args, **keywords):
-        self.__name__ = keywords.pop("__name__", None)
-        super().__init__(func, *args, **keywords)
+    # partialmethod is constructed in __init__ before Python 3.14 and in
+    # __new__ from 3.14 on, so don't override the constructor: callers set
+    # __name__ on the instance.
+    __name__ = None
 
     def __get__(self, obj, cls=None):
         res = super().__get__(obj, cls=cls)
@@ -203,7 +204,7 @@ class ServerEnvMixin(models.AbstractModel):
             # when the for is initialized there's no value yet.
             return
         base = self._server_env_global_section_name()
-        return ".".join((base, val))
+        return f"{base}.{val}"
 
     def _server_env_read_from_config(self, field_name, config_getter):
         self.ensure_one()
@@ -218,9 +219,9 @@ class ServerEnvMixin(models.AbstractModel):
                 value = getter(section_name, field_name)
             else:
                 value = getter(global_section_name, field_name)
-        except Exception as e:
-            _logger.error(
-                "Unable to read field %s in section %s: %s", field_name, section_name, e
+        except Exception:
+            _logger.exception(
+                "Unable to read field %s in section %s", field_name, section_name
             )
             return False
         return value
@@ -260,7 +261,11 @@ class ServerEnvMixin(models.AbstractModel):
         else:
             default_field = self._server_env_default_fieldname(field_name)
             if default_field:
-                self[field_name] = self[default_field]
+                value = self[default_field]
+                if not value and not self._origin:
+                    # new record in a form: nothing is stored yet
+                    value = self.default_get([field_name]).get(field_name, value)
+                self[field_name] = value
             else:
                 self[field_name] = False
 
@@ -292,6 +297,11 @@ class ServerEnvMixin(models.AbstractModel):
                     getattr(record, options["inverse_default"])()
                 elif default_field:
                     record[default_field] = record[field_name]
+                    # on create, a default field filled by its own default is
+                    # protected: the assignment above only updates the cache
+                    field = record._fields[default_field]
+                    if field.inverse:
+                        field.determine_inverse(record)
 
     def _compute_server_env_is_editable(self):
         """Compute <field>_is_editable values
@@ -354,9 +364,8 @@ class ServerEnvMixin(models.AbstractModel):
         field.compute = "_compute_server_env"
 
         inverse_method_name = f"_inverse_server_env_{field.name}"
-        inverse_method = _partialmethod(
-            type(self)._inverse_server_env, field.name, __name__=inverse_method_name
-        )
+        inverse_method = _partialmethod(type(self)._inverse_server_env, field.name)
+        inverse_method.__name__ = inverse_method_name
         setattr(type(self), inverse_method_name, inverse_method)
         field.inverse = inverse_method_name
         field.store = False
@@ -408,6 +417,9 @@ class ServerEnvMixin(models.AbstractModel):
                     "automatic": True,
                     "string": fieldlabel,
                     "default": base_field.default,
+                    # on create, set the default before the inverse of the base
+                    # field, which then overwrites it with the given value
+                    "write_sequence": base_field.write_sequence - 1,
                 }
             )
 
@@ -423,6 +435,13 @@ class ServerEnvMixin(models.AbstractModel):
             self._server_env_add_default_field(field)
             self._server_env_transform_field_to_read_from_env(field)
             self._server_env_add_is_editable_field(field)
+        # the update order of the fields is computed before this hook: register
+        # the fields added above, or writing them raises a KeyError
+        model_cls = self.env.registry[self._name]
+        update_order = model_cls._fields_update_order__
+        for field in model_cls._fields.values():
+            if field not in update_order:
+                update_order[field] = (field.write_sequence, len(update_order))
         return super()._post_model_setup__()
 
     @api.model

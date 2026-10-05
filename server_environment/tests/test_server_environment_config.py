@@ -23,7 +23,8 @@ user=monty
 # Test need to be run post install otherwise the _register_hook is not called yet
 @tagged("post_install", "-at_install")
 class TestEnv(common.ServerEnvironmentCase):
-    def test_load_config(self):
+    def setUp(self):
+        super().setUp()
         from .models import ExternalService
 
         add_to_registry(self.registry, ExternalService)
@@ -31,6 +32,64 @@ class TestEnv(common.ServerEnvironmentCase):
         self.registry.init_models(
             self.env.cr, ["external.service"], {"models_to_check": True}
         )
+
+    def _create_service(self, **values):
+        service = self.env["external.service"].create(
+            {"name": "ftp", "description": "Description ftp", **values}
+        )
+        service.invalidate_recordset()
+        return service
+
+    def test_create_value_wins_over_default(self):
+        service = self._create_service(port=2121, passive=False)
+        self.assertEqual(service.port, 2121)
+        self.assertFalse(service.passive)
+
+    def test_create_without_value_uses_default(self):
+        service = self._create_service()
+        self.assertEqual(service.port, 21)
+        self.assertTrue(service.passive)
+
+    def test_create_default_kept_when_key_in_config(self):
+        """The default is still stored when the config provides the value"""
+        with self.load_config(public="[external_service]\nport=990\n"):
+            service = self._create_service()
+            self.assertEqual(service.port, 990)
+        service.invalidate_recordset()
+        self.assertEqual(service.port, 21)
+
+    def test_new_form_shows_default(self):
+        """``host`` has no default: computing it must not reset ``port``"""
+        fields_spec = {"host": {}, "port": {}}
+        result = self.env["external.service"].onchange({}, [], fields_spec)
+        self.assertEqual(result["value"]["port"], 21)
+
+    def test_new_form_shows_custom_default(self):
+        """Defaults from the context and ir.default are used in a new form"""
+        fields_spec = {"host": {}, "port": {}}
+        self.env["ir.default"].set("external.service", "port", 2222)
+        service_model = self.env["external.service"]
+        result = service_model.onchange({}, [], fields_spec)
+        self.assertEqual(result["value"]["port"], 2222)
+        service_model = service_model.with_context(default_port=2323)
+        result = service_model.onchange({}, [], fields_spec)
+        self.assertEqual(result["value"]["port"], 2323)
+
+    def test_new_form_save(self):
+        with Form(self.env["external.service"]) as form:
+            form.name = "ftp"
+            form.description = "Description ftp"
+            self.assertEqual(form.port, 21)
+            self.assertTrue(form.passive)
+            form.passive = False
+            form.host = "localhost"
+        service = form.record
+        service.invalidate_recordset()
+        self.assertEqual(service.port, 21)
+        self.assertFalse(service.passive)
+        self.assertEqual(service.host, "localhost")
+
+    def test_load_config(self):
         ftp1 = self.env["external.service"].create(
             {
                 "name": "ftp1",
