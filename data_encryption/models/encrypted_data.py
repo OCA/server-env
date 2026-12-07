@@ -3,8 +3,9 @@ import json
 import logging
 
 from odoo import api, fields, models
+from odoo.api import ormcache
 from odoo.exceptions import AccessError, ValidationError
-from odoo.tools import ormcache
+from odoo.tools import BinaryBytes
 from odoo.tools.config import config
 
 _logger = logging.getLogger(__name__)
@@ -20,6 +21,7 @@ class EncryptedData(models.Model):
 
     _name = "encrypted.data"
     _description = "Store any encrypted data by environment"
+    _clear_cache_name = "default"
 
     name = fields.Char(required=True, readonly=True, index=True, help="Technical name")
     environment = fields.Char(
@@ -29,20 +31,16 @@ class EncryptedData(models.Model):
     )
     encrypted_data = fields.Binary(attachment=False)
 
-    _sql_constraints = [
-        (
-            "name_environment_uniq",
-            "unique (name, environment)",
-            "You can not store multiple encrypted data for the same record and \
-          environment",
-        )
-    ]
+    _name_environment_uniq = models.Constraint(
+        "unique (name, environment)",
+        "You can not store multiple encrypted data for the same record and environment",
+    )
 
     def _decrypt_data(self, env):
         self.ensure_one()
         cipher = self._get_cipher(env)
         try:
-            return cipher.decrypt(self.encrypted_data).decode()
+            return cipher.decrypt(self.encrypted_data.content).decode()
         except InvalidToken as exc:
             raise ValidationError(
                 self.env._(
@@ -53,25 +51,28 @@ class EncryptedData(models.Model):
             ) from exc
 
     @api.model
-    @ormcache("self._uid", "name", "env")
+    @ormcache("self.env.uid", "name", "env")
     def _encrypted_get(self, name, env=None):
-        if self.env.context.get("bin_size"):
-            self = self.with_context(bin_size=False)
-        if not self.env.su:
+        self_with_context = self
+        if self_with_context.env.context.get("bin_size"):
+            self_with_context = self.with_context(bin_size=False)
+        if not self_with_context.env.su:
             raise AccessError(
-                self.env._(
+                self_with_context.env._(
                     "Encrypted data can only be read with suspended security (sudo)"
                 )
             )
         if not env:
-            env = self._retrieve_env()
-        encrypted_rec = self.search([("name", "=", name), ("environment", "=", env)])
+            env = self_with_context._retrieve_env()
+        encrypted_rec = self_with_context.search(
+            [("name", "=", name), ("environment", "=", env)]
+        )
         if not encrypted_rec:
             return None
         return encrypted_rec._decrypt_data(env)
 
     @api.model
-    @ormcache("self._uid", "name", "env")
+    @ormcache("self.env.uid", "name", "env")
     def _encrypted_read_json(self, name, env=None):
         data = self._encrypted_get(name, env=env)
         if not data:
@@ -133,7 +134,7 @@ class EncryptedData(models.Model):
             )
         if not env:
             env = self._retrieve_env()
-        encrypted_data = self._encrypt_data(data, env)
+        encrypted_data = BinaryBytes(self._encrypt_data(data, env))
         existing_data = self.search([("name", "=", name), ("environment", "=", env)])
         if existing_data:
             existing_data.write({"encrypted_data": encrypted_data})
@@ -141,7 +142,6 @@ class EncryptedData(models.Model):
             self.create(
                 {"name": name, "environment": env, "encrypted_data": encrypted_data}
             )
-        self.env.registry.clear_cache()
 
     @api.model
     def _encrypted_store_json(self, name, json_data, env=None):

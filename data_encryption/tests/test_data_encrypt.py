@@ -26,14 +26,14 @@ class TestDataEncrypted(CommonDataEncrypted):
             )
 
     def test_store_data_noenv_set(self):
-        config.pop("running_env", None)
+        config.options.pop("running_env", None)
         with self.assertRaises(ValidationError):
             self.encrypted_data.sudo()._encrypted_store(
                 self.crypted_data_name, "My config"
             )
 
     def test_store_data_nokey_set(self):
-        config.pop("encryption_key_test", None)
+        config.options.pop("encryption_key_test", None)
         with self.assertRaises(ValidationError):
             self.encrypted_data.sudo()._encrypted_store(
                 self.crypted_data_name, "My config"

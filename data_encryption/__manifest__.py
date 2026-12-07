@@ -3,7 +3,7 @@
 {
     "name": "Encryption data",
     "summary": "Store accounts and credentials encrypted by environment",
-    "version": "18.0.1.0.2",
+    "version": "20.0.1.0.0",
     "development_status": "Production/Stable",
     "maintainers": ["florian-dacosta"],
     "category": "Tools",
@@ -14,5 +14,4 @@
     "installable": True,
     "external_dependencies": {"python": ["cryptography"]},
     "depends": ["base"],
-    "data": ["security/ir.model.access.csv"],
 }
