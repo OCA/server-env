@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Odoo Server 10.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2017-05-01 10:39+0000\n"
-"PO-Revision-Date: 2026-05-23 04:23+0000\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (https://www.transifex.com/oca/teams/23907/gl/)\n"
 "Language: gl\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: server_environment
 #: model:ir.model.fields,field_description:server_environment.field_server_config__config
@@ -105,18 +105,21 @@ msgstr "Configuración da contorna de visualización do servidor"
 
 #. module: server_environment
 #: model:ir.model.constraint,message:server_environment.constraint_server_env_techname_mixin_tech_name_uniq
+#, fuzzy
 msgid "`tech_name` must be unique!"
-msgstr "O `nome_técnico` debe ser único!"
+msgstr "`tech_name` debe ser único!"
 
 #. module: server_environment
 #: model:ir.model.fields,field_description:server_environment.field_server_config__odoo_I_addons_path
+#, fuzzy
 msgid "odoo | addons_path"
-msgstr "odoo | roteiro de complementos"
+msgstr "odoo | addons_path"
 
 #. module: server_environment
 #: model:ir.model.fields,field_description:server_environment.field_server_config__odoo_I_admin_passwd
+#, fuzzy
 msgid "odoo | admin_passwd"
-msgstr "odoo | admin_contrasinal"
+msgstr "odoo | admin_passwd"
 
 #. module: server_environment
 #: model:ir.model.fields,field_description:server_environment.field_server_config__odoo_I_config
@@ -145,33 +148,39 @@ msgstr "odoo | db_maxconn"
 
 #. module: server_environment
 #: model:ir.model.fields,field_description:server_environment.field_server_config__odoo_I_db_name
+#, fuzzy
 msgid "odoo | db_name"
-msgstr "odoo | db_nome"
+msgstr "odoo | db_name"
 
 #. module: server_environment
 #: model:ir.model.fields,field_description:server_environment.field_server_config__odoo_I_db_password
+#, fuzzy
 msgid "odoo | db_password"
-msgstr "odoo | db_contrasinal"
+msgstr "odoo | db_password"
 
 #. module: server_environment
 #: model:ir.model.fields,field_description:server_environment.field_server_config__odoo_I_db_port
+#, fuzzy
 msgid "odoo | db_port"
-msgstr "odoo | db_porto"
+msgstr "odoo | db_port"
 
 #. module: server_environment
 #: model:ir.model.fields,field_description:server_environment.field_server_config__odoo_I_db_sslmode
+#, fuzzy
 msgid "odoo | db_sslmode"
-msgstr "odoo | db_sslmodo"
+msgstr "odoo | db_sslmode"
 
 #. module: server_environment
 #: model:ir.model.fields,field_description:server_environment.field_server_config__odoo_I_db_template
+#, fuzzy
 msgid "odoo | db_template"
-msgstr "odoo | db_modelo"
+msgstr "odoo | db_template"
 
 #. module: server_environment
 #: model:ir.model.fields,field_description:server_environment.field_server_config__odoo_I_db_user
+#, fuzzy
 msgid "odoo | db_user"
-msgstr "odoo | db_usuario"
+msgstr "odoo | db_user"
 
 #. module: server_environment
 #: model:ir.model.fields,field_description:server_environment.field_server_config__odoo_I_dbfilter
@@ -185,18 +194,21 @@ msgstr "odoo | demostración"
 
 #. module: server_environment
 #: model:ir.model.fields,field_description:server_environment.field_server_config__odoo_I_dev_mode
+#, fuzzy
 msgid "odoo | dev_mode"
-msgstr "odoo | dev_modo"
+msgstr "odoo | dev_mode"
 
 #. module: server_environment
 #: model:ir.model.fields,field_description:server_environment.field_server_config__odoo_I_email_from
+#, fuzzy
 msgid "odoo | email_from"
-msgstr "odoo | email_desde"
+msgstr "odoo | email_from"
 
 #. module: server_environment
 #: model:ir.model.fields,field_description:server_environment.field_server_config__odoo_I_from_filter
+#, fuzzy
 msgid "odoo | from_filter"
-msgstr "odoo | from_filtro"
+msgstr "odoo | from_filter"
 
 #. module: server_environment
 #: model:ir.model.fields,field_description:server_environment.field_server_config__odoo_I_geoip_database
@@ -205,13 +217,15 @@ msgstr "odoo | geoip_database"
 
 #. module: server_environment
 #: model:ir.model.fields,field_description:server_environment.field_server_config__odoo_I_gevent_port
+#, fuzzy
 msgid "odoo | gevent_port"
-msgstr "odoo | gevent_porto"
+msgstr "odoo | gevent_port"
 
 #. module: server_environment
 #: model:ir.model.fields,field_description:server_environment.field_server_config__odoo_I_http_enable
+#, fuzzy
 msgid "odoo | http_enable"
-msgstr "odoo | http_habilite"
+msgstr "odoo | http_enable"
 
 #. module: server_environment
 #: model:ir.model.fields,field_description:server_environment.field_server_config__odoo_I_http_interface
@@ -220,13 +234,15 @@ msgstr "odoo | http_interface"
 
 #. module: server_environment
 #: model:ir.model.fields,field_description:server_environment.field_server_config__odoo_I_http_port
+#, fuzzy
 msgid "odoo | http_port"
-msgstr "odoo | http_porto"
+msgstr "odoo | http_port"
 
 #. module: server_environment
 #: model:ir.model.fields,field_description:server_environment.field_server_config__odoo_I_import_partial
+#, fuzzy
 msgid "odoo | import_partial"
-msgstr "odoo | import_parcial"
+msgstr "odoo | import_partial"
 
 #. module: server_environment
 #: model:ir.model.fields,field_description:server_environment.field_server_config__odoo_I_init
@@ -240,33 +256,39 @@ msgstr "odoo | idioma"
 
 #. module: server_environment
 #: model:ir.model.fields,field_description:server_environment.field_server_config__odoo_I_limit_memory_hard
+#, fuzzy
 msgid "odoo | limit_memory_hard"
-msgstr "odoo | límite_memoria_dura"
+msgstr "odoo | limit_memory_hard"
 
 #. module: server_environment
 #: model:ir.model.fields,field_description:server_environment.field_server_config__odoo_I_limit_memory_soft
+#, fuzzy
 msgid "odoo | limit_memory_soft"
-msgstr "odoo | límite_memoria_suave"
+msgstr "odoo | limit_memory_soft"
 
 #. module: server_environment
 #: model:ir.model.fields,field_description:server_environment.field_server_config__odoo_I_limit_request
+#, fuzzy
 msgid "odoo | limit_request"
-msgstr "odoo | limitar_solicitude"
+msgstr "odoo | limit_request"
 
 #. module: server_environment
 #: model:ir.model.fields,field_description:server_environment.field_server_config__odoo_I_limit_time_cpu
+#, fuzzy
 msgid "odoo | limit_time_cpu"
-msgstr "odoo | limit_tempo_cpu"
+msgstr "odoo | limit_time_cpu"
 
 #. module: server_environment
 #: model:ir.model.fields,field_description:server_environment.field_server_config__odoo_I_limit_time_real
+#, fuzzy
 msgid "odoo | limit_time_real"
-msgstr "odoo | limit_estafe_real"
+msgstr "odoo | limit_time_real"
 
 #. module: server_environment
 #: model:ir.model.fields,field_description:server_environment.field_server_config__odoo_I_limit_time_real_cron
+#, fuzzy
 msgid "odoo | limit_time_real_cron"
-msgstr "odoo | limit_estafe_real_cron"
+msgstr "odoo | limit_time_real_cron"
 
 #. module: server_environment
 #: model:ir.model.fields,field_description:server_environment.field_server_config__odoo_I_limit_time_worker_cron
@@ -280,8 +302,9 @@ msgstr "odoo | list_db"
 
 #. module: server_environment
 #: model:ir.model.fields,field_description:server_environment.field_server_config__odoo_I_log_config
+#, fuzzy
 msgid "odoo | log_config"
-msgstr ""
+msgstr "odoo | log_config"
 
 #. module: server_environment
 #: model:ir.model.fields,field_description:server_environment.field_server_config__odoo_I_log_db
@@ -345,8 +368,9 @@ msgstr "odoo | pidfile"
 
 #. module: server_environment
 #: model:ir.model.fields,field_description:server_environment.field_server_config__odoo_I_pre_upgrade_scripts
+#, fuzzy
 msgid "odoo | pre_upgrade_scripts"
-msgstr ""
+msgstr "odoo | pre_upgrade_scripts"
 
 #. module: server_environment
 #: model:ir.model.fields,field_description:server_environment.field_server_config__odoo_I_proxy_mode
@@ -545,8 +569,9 @@ msgstr "system | odoo"
 
 #. module: server_environment
 #: model:ir.model.fields,field_description:server_environment.field_server_config__system_I_os_name
+#, fuzzy
 msgid "system | os_name"
-msgstr "system | vos_name"
+msgstr "system | os_name"
 
 #. module: server_environment
 #: model:ir.model.fields,field_description:server_environment.field_server_config__system_I_platform
