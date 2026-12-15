@@ -6,40 +6,49 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 22:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: server_environment_data_encryption
 #. odoo-python
 #: code:addons/server_environment_data_encryption/models/server_env_mixin.py:0
+#, fuzzy
 msgid "Define values for "
-msgstr ""
+msgstr "Definir valores para "
 
 #. module: server_environment_data_encryption
 #: model:ir.model,name:server_environment_data_encryption.model_server_env_mixin
+#, fuzzy
 msgid "Mixin to add server environment in existing models"
-msgstr ""
+msgstr "Mixin para engadir un contorno de servidor aos modelos existentes"
 
 #. module: server_environment_data_encryption
 #. odoo-python
 #: code:addons/server_environment_data_encryption/models/server_env_mixin.py:0
+#, fuzzy
 msgid "Modify values for {} environment"
-msgstr ""
+msgstr "Modificar os valores da contorna {}"
 
 #. module: server_environment_data_encryption
 #. odoo-python
 #: code:addons/server_environment_data_encryption/models/server_env_mixin.py:0
+#, fuzzy
 msgid "The encryption key for current environement is not defined"
-msgstr ""
+msgstr "A clave de cifrado para a contorna actual non está definida"
 
 #. module: server_environment_data_encryption
 #. odoo-python
 #: code:addons/server_environment_data_encryption/models/server_env_mixin.py:0
+#, fuzzy
 msgid ""
 "you need to define the running_env entry in your odoo configuration file"
 msgstr ""
+"necesitas definir a entrada running_env no teu ficheiro de configuración de "
+"odoo"
