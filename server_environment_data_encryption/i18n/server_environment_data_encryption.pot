@@ -32,6 +32,12 @@ msgstr ""
 
 #. module: server_environment_data_encryption
 #. odoo-python
+#: code:addons/server_environment_data_encryption/tests/models.py:0
+msgid "Street2 is required when Street is set."
+msgstr ""
+
+#. module: server_environment_data_encryption
+#. odoo-python
 #: code:addons/server_environment_data_encryption/models/server_env_mixin.py:0
 msgid "The encryption key for current environement is not defined"
 msgstr ""
