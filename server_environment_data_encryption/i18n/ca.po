@@ -17,7 +17,6 @@ msgstr ""
 #. module: server_environment_data_encryption
 #. odoo-python
 #: code:addons/server_environment_data_encryption/models/server_env_mixin.py:0
-#, python-format
 msgid "Define values for "
 msgstr ""
 
@@ -29,21 +28,24 @@ msgstr ""
 #. module: server_environment_data_encryption
 #. odoo-python
 #: code:addons/server_environment_data_encryption/models/server_env_mixin.py:0
-#, python-format
 msgid "Modify values for {} environment"
 msgstr ""
 
 #. module: server_environment_data_encryption
 #. odoo-python
+#: code:addons/server_environment_data_encryption/tests/models.py:0
+msgid "Street2 is required when Street is set."
+msgstr ""
+
+#. module: server_environment_data_encryption
+#. odoo-python
 #: code:addons/server_environment_data_encryption/models/server_env_mixin.py:0
-#, python-format
 msgid "The encryption key for current environement is not defined"
 msgstr ""
 
 #. module: server_environment_data_encryption
 #. odoo-python
 #: code:addons/server_environment_data_encryption/models/server_env_mixin.py:0
-#, python-format
 msgid ""
 "you need to define the running_env entry in your odoo configuration file"
 msgstr ""
