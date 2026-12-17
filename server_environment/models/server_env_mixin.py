@@ -261,7 +261,11 @@ class ServerEnvMixin(models.AbstractModel):
         else:
             default_field = self._server_env_default_fieldname(field_name)
             if default_field:
-                self[field_name] = self[default_field]
+                value = self[default_field]
+                if not value and not self._origin:
+                    # new record in a form: nothing is stored yet
+                    value = self.default_get([field_name]).get(field_name, value)
+                self[field_name] = value
             else:
                 self[field_name] = False
 
@@ -293,6 +297,11 @@ class ServerEnvMixin(models.AbstractModel):
                     getattr(record, options["inverse_default"])()
                 elif default_field:
                     record[default_field] = record[field_name]
+                    # on create, a default field filled by its own default is
+                    # protected: the assignment above only updates the cache
+                    field = record._fields[default_field]
+                    if field.inverse:
+                        field.determine_inverse(record)
 
     def _compute_server_env_is_editable(self):
         """Compute <field>_is_editable values
@@ -408,6 +417,9 @@ class ServerEnvMixin(models.AbstractModel):
                     "automatic": True,
                     "string": fieldlabel,
                     "default": base_field.default,
+                    # on create, set the default before the inverse of the base
+                    # field, which then overwrites it with the given value
+                    "write_sequence": base_field.write_sequence - 1,
                 }
             )
 

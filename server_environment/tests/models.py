@@ -11,6 +11,8 @@ class ExternalService(models.Model):
     host = fields.Char(help="Host of the service")
     user = fields.Char(help="User to connect to the service")
     password = fields.Char(help="Password to connect to the service")
+    port = fields.Integer(default=21, help="Port of the service")
+    passive = fields.Boolean(default=True, help="Use the passive mode")
 
     @api.model
     def _server_env_global_section_name(self):
@@ -25,6 +27,8 @@ class ExternalService(models.Model):
         return {
             "host": {},
             "user": {},
+            "port": {},
+            "passive": {},
             "password": {
                 "no_default_field": True,
                 "compute_default": "_compute_password",
