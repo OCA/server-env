@@ -8,7 +8,7 @@ from odoo.tools.config import config as odoo_config
 
 from odoo.addons.server_environment.uninstall import restore_env_managed_columns
 
-from .. import server_env
+from .. import server_env, system_info
 from . import common
 
 NO_DEFAULT = [
@@ -104,3 +104,14 @@ class TestEnv(common.ServerEnvironmentCase):
     def test_restore_env_managed_columns_no_fields(self):
         """Helper is a no-op when given an empty field list."""
         restore_env_managed_columns(self.env, "res.partner", [])
+
+    def test_no_subprocess_in_gevent_worker(self):
+        # In the gevent worker, running subprocesses can deadlock: the system
+        # information must not be computed there.
+        with (
+            patch.object(system_info.odoo, "evented", True),
+            patch.object(system_info.subprocess, "Popen") as popen,
+        ):
+            self.assertEqual(system_info.get_server_environment.__wrapped__(), ())
+            self.assertEqual(self.env["server.config"]._get_system_cols(), {})
+            popen.assert_not_called()
