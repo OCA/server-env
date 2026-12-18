@@ -431,15 +431,19 @@ Alternatively, you can provide them in environment variables
 <div class="section" id="configuration">
 <h2><a class="toc-backref" href="#toc-entry-2">Configuration</a></h2>
 <p>To configure this module, you need to edit the main configuration file
-of your instance, and add a directive called <tt class="docutils literal">running_env</tt>. Commonly
-used values are ‘dev’, ‘test’, ‘production’:</p>
+of your instance, and add a directive called <tt class="docutils literal">running_env</tt> in a
+<tt class="docutils literal">[server_environment]</tt> section. Commonly used values are ‘dev’,
+‘test’, ‘production’:</p>
 <pre class="literal-block">
-[options]
+[server_environment]
 running_env=dev
 </pre>
 <p>Or set the <tt class="docutils literal">RUNNING_ENV</tt> or <tt class="docutils literal">ODOO_STAGE</tt> environment variable. If
-both all are set config file will take the precedence on environment and
-<tt class="docutils literal">RUNNING_ENV</tt> over <tt class="docutils literal">ODOO_STAGE</tt>.</p>
+several are set, the configuration file takes precedence over the
+environment variables, and <tt class="docutils literal">RUNNING_ENV</tt> over <tt class="docutils literal">ODOO_STAGE</tt>.</p>
+<p><tt class="docutils literal">running_env</tt> is still read from the <tt class="docutils literal">[options]</tt> section, but from
+Odoo 20.0 this logs a warning about an unknown option: move it to the
+<tt class="docutils literal">[server_environment]</tt> section.</p>
 <p><tt class="docutils literal">ODOO_STAGE</tt> is used for odoo.sh platform where we can’t set
 <tt class="docutils literal">RUNNING_ENV</tt>, possible observed values are <tt class="docutils literal">production</tt>,
 <tt class="docutils literal">staging</tt> and <tt class="docutils literal">dev</tt></p>
@@ -455,8 +459,8 @@ example:</p>
 <ul class="simple">
 <li>values common to all / most environments can be stored in the
 <tt class="docutils literal">default/</tt> directory using the .ini file syntax;</li>
-<li>each environment you need to define is stored in its own directory
-and can override or extend default values;</li>
+<li>each environment you need to define is stored in its own directory and
+can override or extend default values;</li>
 <li>you can override or extend values in the main configuration file of
 your instance;</li>
 </ul>
@@ -713,11 +717,11 @@ database columns.</li>
 <ul class="simple">
 <li>it is not possible to set the environment from the command line. A
 configuration file must be used.</li>
-<li>the module does not allow to set low level attributes such as
-database server, etc.</li>
+<li>the module does not allow to set low level attributes such as database
+server, etc.</li>
 <li>server.env.techname.mixin’s tech_name field could leverage the new
-option for computable / writable fields and get rid of some onchange
-/ read / write code.</li>
+option for computable / writable fields and get rid of some onchange /
+read / write code.</li>
 </ul>
 </div>
 <div class="section" id="bug-tracker">

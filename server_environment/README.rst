@@ -70,17 +70,22 @@ Configuration
 =============
 
 To configure this module, you need to edit the main configuration file
-of your instance, and add a directive called ``running_env``. Commonly
-used values are 'dev', 'test', 'production':
+of your instance, and add a directive called ``running_env`` in a
+``[server_environment]`` section. Commonly used values are 'dev',
+'test', 'production':
 
 ::
 
-   [options]
+   [server_environment]
    running_env=dev
 
 Or set the ``RUNNING_ENV`` or ``ODOO_STAGE`` environment variable. If
-both all are set config file will take the precedence on environment and
-``RUNNING_ENV`` over ``ODOO_STAGE``.
+several are set, the configuration file takes precedence over the
+environment variables, and ``RUNNING_ENV`` over ``ODOO_STAGE``.
+
+``running_env`` is still read from the ``[options]`` section, but from
+Odoo 20.0 this logs a warning about an unknown option: move it to the
+``[server_environment]`` section.
 
 ``ODOO_STAGE`` is used for odoo.sh platform where we can't set
 ``RUNNING_ENV``, possible observed values are ``production``,
@@ -100,12 +105,12 @@ You can edit the settings you need in the ``server_environment_files``
 addon. The ``server_environment_files_sample`` can be used as an
 example:
 
--  values common to all / most environments can be stored in the
-   ``default/`` directory using the .ini file syntax;
--  each environment you need to define is stored in its own directory
-   and can override or extend default values;
--  you can override or extend values in the main configuration file of
-   your instance;
+- values common to all / most environments can be stored in the
+  ``default/`` directory using the .ini file syntax;
+- each environment you need to define is stored in its own directory and
+  can override or extend default values;
+- you can override or extend values in the main configuration file of
+  your instance;
 
 Environment variable
 --------------------
@@ -292,31 +297,31 @@ server-environment features for those who install the glue addon.
 
 **Pattern:**
 
--  **Original addon (v1)**: depends on ``server_environment`` and binds
-   the mixin directly in model code.
--  **Refactored addon (v2)**: removes ``server_environment`` from
-   dependencies, removes the mixin binding and the related ORM model
-   inheritance.
--  **New glue addon** (optional, same version): depends on both
-   ``server_environment`` and the original addon v2; re-adds the mixin
-   binding in a separate module file.
+- **Original addon (v1)**: depends on ``server_environment`` and binds
+  the mixin directly in model code.
+- **Refactored addon (v2)**: removes ``server_environment`` from
+  dependencies, removes the mixin binding and the related ORM model
+  inheritance.
+- **New glue addon** (optional, same version): depends on both
+  ``server_environment`` and the original addon v2; re-adds the mixin
+  binding in a separate module file.
 
 **Migration checklist:**
 
 1. In the **original addon's v2 ``__manifest__.py``**:
 
-   -  Remove ``"server_environment"`` from ``depends``.
-   -  Remove the model file(s) that contained the mixin binding.
-   -  Update ``depends`` to add the new glue addon *if* the base addon
-      still needs it (otherwise, make the glue addon optional for users
-      who want env-binding).
+   - Remove ``"server_environment"`` from ``depends``.
+   - Remove the model file(s) that contained the mixin binding.
+   - Update ``depends`` to add the new glue addon *if* the base addon
+     still needs it (otherwise, make the glue addon optional for users
+     who want env-binding).
 
 2. In the **original addon's v2 model code**:
 
-   -  Delete or simplify the model class that inherited from
-      ``server.env.mixin``.
-   -  If the model was only there for the binding, remove it entirely.
-   -  Restore the original field definitions (not as computed fields).
+   - Delete or simplify the model class that inherited from
+     ``server.env.mixin``.
+   - If the model was only there for the binding, remove it entirely.
+   - Restore the original field definitions (not as computed fields).
 
 3. **Create a migration script** (if needed) to restore columns *during
    the addon upgrade*, before the ORM model extensions are unloaded. Use
@@ -368,27 +373,27 @@ server-environment features for those who install the glue addon.
 
 **Key points:**
 
--  Column restoration must happen *during the addon upgrade* (step 3),
-   not as an uninstall hook, because the original model binding is still
-   active.
--  The ``restore_env_managed_columns`` helper is idempotent and safe to
-   call even if columns already exist.
--  Users who do not need server environment features simply do *not*
-   install the glue addon—the base addon continues to work with plain
-   database columns.
--  Users who do need server environment can install both the base addon
-   (v2+) and the glue addon (same version) to get the binding back.
+- Column restoration must happen *during the addon upgrade* (step 3),
+  not as an uninstall hook, because the original model binding is still
+  active.
+- The ``restore_env_managed_columns`` helper is idempotent and safe to
+  call even if columns already exist.
+- Users who do not need server environment features simply do *not*
+  install the glue addon—the base addon continues to work with plain
+  database columns.
+- Users who do need server environment can install both the base addon
+  (v2+) and the glue addon (same version) to get the binding back.
 
 Known issues / Roadmap
 ======================
 
--  it is not possible to set the environment from the command line. A
-   configuration file must be used.
--  the module does not allow to set low level attributes such as
-   database server, etc.
--  server.env.techname.mixin's tech_name field could leverage the new
-   option for computable / writable fields and get rid of some onchange
-   / read / write code.
+- it is not possible to set the environment from the command line. A
+  configuration file must be used.
+- the module does not allow to set low level attributes such as database
+  server, etc.
+- server.env.techname.mixin's tech_name field could leverage the new
+  option for computable / writable fields and get rid of some onchange /
+  read / write code.
 
 Bug Tracker
 ===========
@@ -411,18 +416,18 @@ Authors
 Contributors
 ------------
 
--  Florent Xicluna (Wingo) <florent.xicluna@gmail.com>
--  Nicolas Bessi <nicolas.bessi@camptocamp.com>
--  Alexandre Fayolle <alexandre.fayolle@camptocamp.com>
--  Daniel Reis <dgreis@sapo.pt>
--  Holger Brunn <hbrunn@therp.nl>
--  Leonardo Pistone <leonardo.pistone@camptocamp.com>
--  Adrien Peiffer <adrien.peiffer@acsone.com>
--  Thierry Ducrest <thierry.ducrest@camptocamp.com>
--  Guewen Baconnier <guewen.baconnier@camptocamp.com>
--  Thomas Binfeld <thomas.binsfeld@acsone.eu>
--  Stéphane Bidoul <stefane.bidoul@acsone.com>
--  Simone Orsi <simahawk@gmail.com>
+- Florent Xicluna (Wingo) <florent.xicluna@gmail.com>
+- Nicolas Bessi <nicolas.bessi@camptocamp.com>
+- Alexandre Fayolle <alexandre.fayolle@camptocamp.com>
+- Daniel Reis <dgreis@sapo.pt>
+- Holger Brunn <hbrunn@therp.nl>
+- Leonardo Pistone <leonardo.pistone@camptocamp.com>
+- Adrien Peiffer <adrien.peiffer@acsone.com>
+- Thierry Ducrest <thierry.ducrest@camptocamp.com>
+- Guewen Baconnier <guewen.baconnier@camptocamp.com>
+- Thomas Binfeld <thomas.binsfeld@acsone.eu>
+- Stéphane Bidoul <stefane.bidoul@acsone.com>
+- Simone Orsi <simahawk@gmail.com>
 
 Maintainers
 -----------

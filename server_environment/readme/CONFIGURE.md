@@ -1,12 +1,18 @@
 To configure this module, you need to edit the main configuration file
-of your instance, and add a directive called `running_env`. Commonly
-used values are 'dev', 'test', 'production':
+of your instance, and add a directive called `running_env` in a
+`[server_environment]` section. Commonly used values are 'dev', 'test',
+'production':
 
-    [options]
+    [server_environment]
     running_env=dev
 
-Or set the `RUNNING_ENV` or `ODOO_STAGE` environment variable. If both all are set config file
-will take the precedence on environment and `RUNNING_ENV` over `ODOO_STAGE`.
+Or set the `RUNNING_ENV` or `ODOO_STAGE` environment variable. If several
+are set, the configuration file takes precedence over the environment
+variables, and `RUNNING_ENV` over `ODOO_STAGE`.
+
+`running_env` is still read from the `[options]` section, but from Odoo
+20.0 this logs a warning about an unknown option: move it to the
+`[server_environment]` section.
 
 `ODOO_STAGE` is used for odoo.sh platform where we can't set `RUNNING_ENV`, possible
 observed values are `production`, `staging` and `dev`

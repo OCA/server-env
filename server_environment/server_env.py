@@ -29,6 +29,9 @@ except ImportError:
     _dir = None
 
 ENV_VAR_NAMES = ("SERVER_ENV_CONFIG", "SERVER_ENV_CONFIG_SECRET")
+# section of the Odoo configuration file for the options of this module: from
+# Odoo 20.0, unknown keys in [options] are reported with a warning
+RCFILE_SECTION = "server_environment"
 
 # Same dict as RawConfigParser._boolean_states
 _boolean_states = {
@@ -43,8 +46,20 @@ _boolean_states = {
 }
 
 
+def _read_running_env_from_rcfile():
+    rcfile = system_base_config.get("config")
+    if not rcfile:
+        return None
+    parser = configparser.RawConfigParser()
+    parser.read(rcfile)
+    return parser.get(RCFILE_SECTION, "running_env", fallback=None)
+
+
 def _load_running_env():
-    if not system_base_config.get("running_env"):
+    running_env = _read_running_env_from_rcfile()
+    if running_env:
+        system_base_config["running_env"] = running_env
+    elif not system_base_config.get("running_env"):
         env_running_env = os.environ.get("RUNNING_ENV", os.environ.get("ODOO_STAGE"))
         if env_running_env:
             system_base_config["running_env"] = env_running_env
@@ -124,6 +139,7 @@ def _load_config_from_server_env_files(config_p):
 def _load_config_from_rcfile(config_p):
     config_p.read(system_base_config["config"])
     config_p.remove_section("options")
+    config_p.remove_section(RCFILE_SECTION)
 
 
 def _load_config_from_env(config_p):
