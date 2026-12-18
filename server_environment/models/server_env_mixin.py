@@ -377,13 +377,12 @@ class ServerEnvMixin(models.AbstractModel):
         setattr(type(self), inverse_method_name, inverse_method)
         field.inverse = inverse_method_name
 
-        if not field.search:
-            search_method_name = f"_search_server_env_{field.name}"
-            search_method = _partialmethod(
-                type(self)._search_server_env,
-                field.name,
-                __name__=search_method_name,
-            )
+        search_method_name = f"_search_server_env_{field.name}"
+        # the field keeps the search name set when the registry was set up
+        # before: define the method again on the new model class
+        if field.search in (None, search_method_name):
+            search_method = _partialmethod(type(self)._search_server_env, field.name)
+            search_method.__name__ = search_method_name
             setattr(type(self), search_method_name, search_method)
             field.search = search_method_name
 
