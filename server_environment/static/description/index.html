@@ -383,10 +383,6 @@ are stored in the <tt class="docutils literal">server_environment_files</tt> com
 <p>The <tt class="docutils literal">server_environment_files</tt> module is optional, the values can be
 set using an environment variable with a fallback on default values in
 the database.</p>
-<p>The configuration read from the files are visible under the
-Configuration menu. If you are not in the ‘dev’ environment you will not
-be able to see the values contained in the defined secret keys (by
-default : ‘<em>passw</em>’, ‘<em>key</em>’, ‘<em>secret</em>’ and ‘<em>token</em>’).</p>
 <p><strong>Table of contents</strong></p>
 <div class="contents local topic" id="contents">
 <ul class="simple">
@@ -447,8 +443,6 @@ Odoo 20.0 this logs a warning about an unknown option: move it to the
 <p><tt class="docutils literal">ODOO_STAGE</tt> is used for odoo.sh platform where we can’t set
 <tt class="docutils literal">RUNNING_ENV</tt>, possible observed values are <tt class="docutils literal">production</tt>,
 <tt class="docutils literal">staging</tt> and <tt class="docutils literal">dev</tt></p>
-<p>Values associated to keys containing ‘passw’ are only displayed in the
-‘dev’ environment.</p>
 <p>If you don’t provide any value, test is used as a safe default.</p>
 <p>You have several possibilities to set configuration values:</p>
 <div class="section" id="server-environment-files">

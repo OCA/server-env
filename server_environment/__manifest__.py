@@ -12,10 +12,5 @@
     "license": "LGPL-3",
     "development_status": "Production/Stable",
     "category": "Tools",
-    "data": [
-        "security/ir.access.csv",
-        "security/res_groups.xml",
-        "serv_config.xml",
-    ],
     "installable": True,
 }

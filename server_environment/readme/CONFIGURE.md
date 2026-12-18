@@ -17,9 +17,6 @@ variables, and `RUNNING_ENV` over `ODOO_STAGE`.
 `ODOO_STAGE` is used for odoo.sh platform where we can't set `RUNNING_ENV`, possible
 observed values are `production`, `staging` and `dev`
 
-Values associated to keys containing 'passw' are only displayed in the
-'dev' environment.
-
 If you don't provide any value, test is used as a safe default.
 
 You have several possibilities to set configuration values:

@@ -42,11 +42,6 @@ The ``server_environment_files`` module is optional, the values can be
 set using an environment variable with a fallback on default values in
 the database.
 
-The configuration read from the files are visible under the
-Configuration menu. If you are not in the 'dev' environment you will not
-be able to see the values contained in the defined secret keys (by
-default : '*passw*', '*key*', '*secret*' and '*token*').
-
 **Table of contents**
 
 .. contents::
@@ -90,9 +85,6 @@ Odoo 20.0 this logs a warning about an unknown option: move it to the
 ``ODOO_STAGE`` is used for odoo.sh platform where we can't set
 ``RUNNING_ENV``, possible observed values are ``production``,
 ``staging`` and ``dev``
-
-Values associated to keys containing 'passw' are only displayed in the
-'dev' environment.
 
 If you don't provide any value, test is used as a safe default.
 
