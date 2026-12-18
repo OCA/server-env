@@ -79,6 +79,15 @@ class TestEnv(common.ServerEnvironmentCase):
             self.assertEqual(ftp3.user, "monty")
             self.assertEqual(ftp3.password, "computed_password")
 
+            ExternalService = self.env["external.service"]
+            self.assertEqual(
+                ExternalService.search([("host", "=", "sftp.example.com")]), ftp1
+            )
+            self.assertEqual(
+                ExternalService.search([("host", "!=", "sftp.example.com")]),
+                ftp2 + ftp3,
+            )
+
             with Form(ftp1) as f:
                 f.description = "New description"
                 with self.assertRaisesRegex(
