@@ -40,7 +40,7 @@ are stored in the ``server_environment_files`` companion module.
 
 The ``server_environment_files`` module is optional, the values can be
 set using an environment variable with a fallback on default values in
-the database.
+the database. you will be able to overwrite some odoo options.
 
 The configuration read from the files are visible under the
 Configuration menu. If you are not in the 'dev' environment you will not
@@ -106,6 +106,18 @@ example:
   can override or extend default values;
 - you can override or extend values in the main configuration file of
   your instance;
+- In some platforms (like odoo.sh where production config file is copied
+  to staging) it can be useful to overwrite options written in the
+  ``[options]`` section. You must allow the override by adding
+  ``server_environment_allow_overwrite_options_section = True`` to the
+  former ``odoo.cfg`` config file or through the environment variable:
+  ``export SERVER_ENVIRONMENT_ALLOW_OVERWRITE_OPTIONS_SECTION=True`` (if
+  both are set config file takes precedence). The options are
+  overwritten when the module is loaded, after the server has started:
+  options read at startup (``http_port``, ``workers``, ``addons_path``,
+  ``db_host``, ...) keep the value of the Odoo config file, options read
+  at runtime (``list_db``, ``admin_passwd``, ``smtp_*``, ...) take the
+  new one.
 
 Environment variable
 --------------------
