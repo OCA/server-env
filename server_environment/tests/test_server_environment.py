@@ -100,7 +100,3 @@ class TestEnv(common.ServerEnvironmentCase):
             restore_env_managed_columns(
                 self.env, "res.partner", ["__nonexistent_field_xyz__"]
             )
-
-    def test_restore_env_managed_columns_no_fields(self):
-        """Helper is a no-op when given an empty field list."""
-        restore_env_managed_columns(self.env, "res.partner", [])

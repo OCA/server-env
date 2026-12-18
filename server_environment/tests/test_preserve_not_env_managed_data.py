@@ -69,10 +69,16 @@ class TestPreserveNotEnvManagedData(common.ServerEnvironmentCase):
         self.assertEqual(self.partner.city, "Current Default City")
 
     def test_preserve_ignores_unknown_column(self):
-        """Fields without a matching raw column are silently skipped."""
-        # Must not raise even though the field name doesn't exist as a
-        # column on the table.
-        self.env["res.partner"]._preserve_not_env_managed_data(["field_not_a_column"])
+        """Skip names without a raw column, still rescue the other fields."""
+        self._set_raw_city_column("Legacy Raw City")
+        self.env["res.partner"]._preserve_not_env_managed_data(
+            ["field_not_a_column", "city"]
+        )
+        self.partner.invalidate_recordset()
+        self.assertEqual(self.partner.x_city_env_default, "Legacy Raw City")
+        self.assertEqual(
+            self.partner.server_env_defaults, {"x_city_env_default": "Legacy Raw City"}
+        )
 
     def test_preserve_does_not_leak_into_env_configured_field(self):
         """Keep reading from the environment when a config key is defined.
